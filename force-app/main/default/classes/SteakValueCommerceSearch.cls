@@ -6,8 +6,14 @@ public without sharing class SteakValueCommerceSearch {
         
         Id webStoreId = '0ZEWD0000009XrB4AU'; 
         Id pricebookId = '01sWD000001sNzyYAE';
-        // Base URL del sitio SteakValue validada
-        String siteUrl = 'https://technovalue--steakvalue.sandbox.my.site.com/steakvaluevforcesite';
+        
+        // Obtenemos el prefijo del sitio SteakValue de forma dinámica
+        String pathPrefix = '';
+        List<Network> net = [SELECT UrlPathPrefix FROM Network WHERE Name = 'SteakValue' LIMIT 1];
+        if(!net.isEmpty()) pathPrefix = net[0].UrlPathPrefix;
+
+        // Construimos la base del sitio (usando el dominio de confianza detectado)
+        String siteUrl = 'https://technovalue--steakvalue.sandbox.my.site.com/' + pathPrefix;
 
         for (ActionInput input : inputs) {
             String queryTerm = '%' + input.searchTerm + '%';
@@ -25,7 +31,6 @@ public without sharing class SteakValueCommerceSearch {
             Set<Id> productIds = new Set<Id>();
             for(PricebookEntry pbe : pbes) productIds.add(pbe.Product2Id);
 
-            // Mapa para encontrar la imagen principal (ProductMedia -> ManagedContent)
             Map<Id, String> productToImageMap = new Map<Id, String>();
             if(!productIds.isEmpty()) {
                 List<ProductMedia> mediaList = [
@@ -45,6 +50,7 @@ public without sharing class SteakValueCommerceSearch {
                     for(ProductMedia pm : mediaList) {
                         if(managedContentMap.containsKey(pm.ElectronicMediaId)) {
                             String key = (String)managedContentMap.get(pm.ElectronicMediaId).get('ContentKey');
+                            // Construcción robusta de la URL
                             productToImageMap.put(pm.ProductId, siteUrl + '/cms/delivery/media/' + key);
                         }
                     }
@@ -58,7 +64,7 @@ public without sharing class SteakValueCommerceSearch {
                 ProductOption opt = new ProductOption();
                 opt.name = pbe.Product2.Name;
                 opt.price = '$' + pbe.UnitPrice.setScale(2);
-                opt.description = pbe.Product2.Description;
+                opt.description = pbe.Product2.Description != null ? pbe.Product2.Description : 'Corte premium de SteakValue.';
                 opt.imageUrl = productToImageMap.containsKey(pbe.Product2Id) ? productToImageMap.get(pbe.Product2Id) : '';
                 opt.productId = pbe.Product2Id;
                 res.productOptions.add(opt);
