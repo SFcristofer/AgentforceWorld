@@ -1,0 +1,80 @@
+# Roadmap Estratégico: Maestro Parrillero SteakValue (Agentforce World Tour)
+
+Este roadmap detalla el plan de 5 fases para construir un agente de IA funcional, profesional y enfocado a ventas para la tienda B2B Commerce "SteakValue".
+
+---
+
+## Fase 1: Preparación de Datos y Conocimiento (Semana 1)
+*El agente es tan inteligente como los datos a los que tiene acceso.*
+
+1. **Validación del Catálogo (B2B Commerce):**
+   - Asegurar que los 32 productos tengan precio activo en el "SteakValue Price Book".
+   - Confirmar que las imágenes principales (los 58 registros de ProductMedia) estén visibles para los usuarios invitados/compradores.
+
+2. **Creación de la Base de Conocimiento (Salesforce Knowledge):**
+   - Crear artículos estructurados con: Título (Ej. "Receta Tomahawk"), Ingredientes (cruzados con las especias disponibles), y Preparación.
+   - Crear artículos de "Guía de Porciones" (Ej. "¿Cuánta carne necesito para X personas?").
+
+3. **Asignación de Data Categorization:** 
+   - Etiquetar los artículos de Knowledge para que el motor de búsqueda del agente los encuentre rápidamente según la categoría de producto.
+
+---
+
+## Fase 2: Desarrollo de Acciones (Actions & Flows) (Semana 1-2)
+*Construcción de los "músculos" del agente para que actúe sobre la plataforma.*
+
+1. **Flujo 1: `Buscar_Cortes_Y_Especias` (Autolaunched Flow)**
+   - **Objetivo:** Recibir parámetros del agente (ej. "res", "cerdo").
+   - **Acción:** Buscar en `Product2` filtrando por categoría y devolver ID, Nombre, Descripción y Precio al agente.
+
+2. **Flujo 2: `Calculadora_De_Porciones` (Apex o Flow)**
+   - **Objetivo:** Recibir el número de invitados y el nivel de apetito.
+   - **Acción:** Devolver la recomendación en kilos (ej. "Para 10 personas necesitas 4kg de Arrachera").
+
+3. **Flujo 3: `Agregar_Al_Carrito` (Flow con Commerce API)**
+   - **Objetivo:** Automatizar la compra desde el chat.
+   - **Acción:** Recibir el `ProductId` y la Cantidad. Usar la API nativa de B2B Commerce para meter el producto al carrito activo del usuario y devolver un enlace de Checkout.
+
+---
+
+## Fase 3: Construcción del Agente (Agent Builder) (Semana 2)
+*Darle vida y personalidad al Maestro Parrillero en Agentforce.*
+
+1. **Definir la Identidad (System Prompt):**
+   - **Rol:** "Eres el Maestro Parrillero de SteakValue. Hablas con tono amigable, experto y apasionado por la carne y el asado."
+   - **Reglas Core:** "Nunca ofrezcas productos que no estén en el catálogo. Siempre sugiere una especia o complemento (Upselling). Si te preguntan cómo cocinar algo, busca en Knowledge."
+
+2. **Asignar Acciones al Agente:**
+   - Habilitar búsqueda de Knowledge.
+   - Vincular los 3 flujos (creados en Fase 2) como "Agent Actions".
+
+3. **Configurar Interfaz (UI):**
+   - Mensaje de Bienvenida proactivo: "¡Hola! Soy tu Maestro Parrillero. ¿Preparamos una carne asada para este fin de semana o buscas un corte en específico?"
+   - Habilitar Rich Cards para mostrar imágenes de productos en el chat.
+
+---
+
+## Fase 4: Pruebas de Estrés y Ajustes (Semana 3)
+*Asegurar respuestas robustas ante cualquier escenario.*
+
+1. **Pruebas de Ruta Feliz (Happy Path):**
+   - Flujo esperado: Usuario pide recomendación -> Agente sugiere Tomahawk -> Usuario acepta -> Agente añade al carrito.
+
+2. **Pruebas de Resistencia (Edge Cases):**
+   - Manejo de falta de stock.
+   - Manejo de productos no vendidos (Ej. Petición de "Pollo"): Redirigir elegantemente ("Hoy no tenemos aves, pero ¿qué tal unas Baby Back Ribs de cerdo?").
+
+---
+
+## Fase 5: Preparación de la Demo (World Tour)
+*The Showtime.*
+
+1. **Crear el Guion de la Demo (Demo Script):**
+   - Redactar el paso a paso exacto para el presentador. Precalcular los "Wow moments".
+
+2. **Preparación del Entorno:**
+   - Vaciar carritos antiguos.
+   - Verificar licencias y permisos del Guest User en Experience Cloud.
+
+3. **Despliegue Final:**
+   - Insertar el componente del Agente en una ubicación visible de la tienda Experience Cloud "SteakValue".
