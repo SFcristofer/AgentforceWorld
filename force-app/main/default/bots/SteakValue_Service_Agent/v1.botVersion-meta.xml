@@ -128,6 +128,7 @@
         <label>VerifiedCustomerId</label>
         <visibility>Internal</visibility>
     </conversationVariables>
+    <copilotPrimaryLanguage>es</copilotPrimaryLanguage>
     <defaultStdObjForContactIdFltrEnabled>true</defaultStdObjForContactIdFltrEnabled>
     <entryDialog>Welcome</entryDialog>
     <intentDisambiguationEnabled>false</intentDisambiguationEnabled>
