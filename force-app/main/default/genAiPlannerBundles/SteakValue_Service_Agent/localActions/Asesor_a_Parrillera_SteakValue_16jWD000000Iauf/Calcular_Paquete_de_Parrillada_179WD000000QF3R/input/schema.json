@@ -1,0 +1,21 @@
+{
+  "required" : [ "hungerLevel", "numGuests" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "hungerLevel" : {
+      "title" : "Nivel de Hambre (Normal, Mucha, Gladiador)",
+      "description" : "Almacenaran el nivel del hambre para poder dar recomendaciones",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "numGuests" : {
+      "title" : "Número de Invitados",
+      "description" : "Numero de invitados",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

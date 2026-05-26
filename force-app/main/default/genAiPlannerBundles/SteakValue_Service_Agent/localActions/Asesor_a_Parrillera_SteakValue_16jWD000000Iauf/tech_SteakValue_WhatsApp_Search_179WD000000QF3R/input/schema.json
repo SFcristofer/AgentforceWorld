@@ -1,0 +1,21 @@
+{
+  "required" : [ "routableId", "searchTerm" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "routableId" : {
+      "title" : "routableId",
+      "description" : "routableId",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "searchTerm" : {
+      "title" : "searchTerm",
+      "description" : "searchTerm",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

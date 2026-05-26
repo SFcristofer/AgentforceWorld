@@ -1,80 +1,80 @@
 public without sharing class SteakValueOrderProcessor {
 
-    @InvocableMethod(label='[Premium] Procesar Nueva Orden' description='Crea una orden profesional identificando al cliente por su sesión de mensajería (WhatsApp/Web)')
+    @InvocableMethod(label='[Premium] Gestionar Orden Multi-Producto' description='Añade productos a una orden existente o crea una nueva, agrupándolos por sesión')
     public static List<OrderOutput> processOrder(List<OrderRequest> requests) {
         List<OrderOutput> outputs = new List<OrderOutput>();
-        
-        Id pricebookId = '01sWD000001sNzyYAE'; // SteakValue Price Book
-        Id fallbackAccountId = '001WD00000o0USnYAM'; // Cuenta de Respaldo
+        Id pricebookId = '01sWD000001sNzyYAE'; 
+        Id fallbackAccountId = '001WD00000o0USnYAM'; 
 
         for (OrderRequest req : requests) {
             OrderOutput out = new OrderOutput();
             try {
-                // 1. RESOLUCIÓN DE IDENTIDAD (The "100% Functional" Part)
+                // 1. Identificación del Cliente
                 Id finalAccountId = fallbackAccountId;
-                String customerLogName = 'Invitado';
-
                 if (String.isNotBlank(req.routableId)) {
-                    // Obtenemos el número de teléfono o ID de plataforma
-                    List<MessagingSession> sessions = [
-                        SELECT MessagingEndUserId, MessagingEndUser.MessagingPlatformKey, MessagingEndUser.Name 
-                        FROM MessagingSession WHERE Id = :req.routableId LIMIT 1
-                    ];
-
+                    List<MessagingSession> sessions = [SELECT MessagingEndUser.MessagingPlatformKey FROM MessagingSession WHERE Id = :req.routableId LIMIT 1];
                     if (!sessions.isEmpty()) {
                         String phone = sessions[0].MessagingEndUser.MessagingPlatformKey;
-                        // WhatsApp suele venir como "whatsapp:+521..." o solo el número
                         String searchPhone = phone.contains(':') ? phone.split(':')[1] : phone;
-
-                        // Buscamos un contacto que coincida con ese teléfono
-                        List<Contact> contacts = [
-                            SELECT AccountId, Name FROM Contact 
-                            WHERE (Phone LIKE :('%' + searchPhone + '%') OR MobilePhone LIKE :('%' + searchPhone + '%'))
-                            AND AccountId != null LIMIT 1
-                        ];
-
-                        if (!contacts.isEmpty()) {
-                            finalAccountId = contacts[0].AccountId;
-                            customerLogName = contacts[0].Name;
-                        } else {
-                            customerLogName = sessions[0].MessagingEndUser.Name + ' (Nuevo)';
-                        }
+                        List<Contact> contacts = [SELECT AccountId FROM Contact WHERE (Phone LIKE :('%' + searchPhone + '%') OR MobilePhone LIKE :('%' + searchPhone + '%')) LIMIT 1];
+                        if (!contacts.isEmpty()) finalAccountId = contacts[0].AccountId;
                     }
                 }
 
-                // 2. CREACIÓN DE CABECERA DE ORDEN
-                Order newOrder = new Order();
-                newOrder.AccountId = finalAccountId;
-                newOrder.Pricebook2Id = pricebookId;
-                newOrder.EffectiveDate = Date.today();
-                newOrder.Status = 'Draft';
-                newOrder.Description = 'Generada por Agentforce para: ' + customerLogName;
-                insert newOrder;
+                // BUSQUEDA SEGURA DE ORDEN ABIERTA (Hoy, misma cuenta, estado Draft)
+                List<Order> openOrders = [SELECT Id, OrderNumber FROM Order 
+                                         WHERE AccountId = :finalAccountId 
+                                         AND Status = 'Draft' 
+                                         AND CreatedDate = TODAY
+                                         ORDER BY CreatedDate DESC LIMIT 1];
+                
+                Order currentOrder;
+                if (!openOrders.isEmpty()) {
+                    currentOrder = openOrders[0];
+                } else {
+                    currentOrder = new Order();
+                    currentOrder.AccountId = finalAccountId;
+                    currentOrder.Pricebook2Id = pricebookId;
+                    currentOrder.EffectiveDate = Date.today();
+                    currentOrder.Status = 'Draft';
+                    currentOrder.Description = 'Sesión: ' + req.routableId;
+                    insert currentOrder;
+                }
 
-                // 3. OBTENER PRECIO Y PRODUCTO
+                // 2. Gestión de Líneas de Producto
                 PricebookEntry pbe = [SELECT Id, UnitPrice FROM PricebookEntry 
                                      WHERE Pricebook2Id = :pricebookId AND Product2Id = :req.productId 
                                      AND IsActive = true LIMIT 1];
 
-                // 4. CREAR LÍNEA DE ORDEN (OrderItem)
-                OrderItem item = new OrderItem();
-                item.OrderId = newOrder.Id;
-                item.Product2Id = req.productId;
-                item.PricebookEntryId = pbe.Id;
-                item.Quantity = (req.quantity != null && req.quantity > 0) ? req.quantity : 1;
-                item.UnitPrice = pbe.UnitPrice;
-                insert item;
+                List<OrderItem> existingItems = [SELECT Id, Quantity FROM OrderItem 
+                                                WHERE OrderId = :currentOrder.Id 
+                                                AND Product2Id = :req.productId LIMIT 1];
 
-                // 5. RESPUESTA FINAL
-                Order finalOrder = [SELECT OrderNumber FROM Order WHERE Id = :newOrder.Id];
+                if (!existingItems.isEmpty()) {
+                    existingItems[0].Quantity += (req.quantity != null && req.quantity > 0) ? req.quantity : 1;
+                    update existingItems[0];
+                } else {
+                    OrderItem item = new OrderItem();
+                    item.OrderId = currentOrder.Id;
+                    item.Product2Id = req.productId;
+                    item.PricebookEntryId = pbe.Id;
+                    item.Quantity = (req.quantity != null && req.quantity > 0) ? req.quantity : 1;
+                    item.UnitPrice = pbe.UnitPrice;
+                    insert item;
+                }
+
+                // 3. Totales y Respuesta
+                List<AggregateResult> totals = [SELECT SUM(TotalPrice) total FROM OrderItem WHERE OrderId = :currentOrder.Id];
+                Decimal totalOrder = (totals[0].get('total') != null) ? (Decimal)totals[0].get('total') : 0;
+                
                 out.isSuccess = true;
-                out.orderNumber = finalOrder.OrderNumber;
-                out.orderId = newOrder.Id;
-                out.message = '¡Excelente elección, ' + customerLogName + '! Tu orden #' + out.orderNumber + ' ha sido generada y está lista para ser procesada.';
+                out.orderNumber = currentOrder.OrderNumber != null ? currentOrder.OrderNumber : [SELECT OrderNumber FROM Order WHERE Id = :currentOrder.Id].OrderNumber;
+                out.orderId = currentOrder.Id;
+                out.message = '¡Añadido con éxito! Tu orden #' + out.orderNumber + ' ahora tiene un total de $' + totalOrder.setScale(2) + '. ¿Gusta agregar algo más o ya es todo?';
 
             } catch (Exception e) {
                 out.isSuccess = false;
-                out.message = 'Lo siento, hubo un detalle técnico al generar la orden: ' + e.getMessage();
+                out.message = 'Detalle al procesar la orden: ' + e.getMessage();
             }
             outputs.add(out);
         }
@@ -82,27 +82,15 @@ public without sharing class SteakValueOrderProcessor {
     }
 
     public class OrderRequest {
-        @InvocableVariable(label='ID de Producto' required=true)
-        public String productId;
-        
-        @InvocableVariable(label='Cantidad' required=true)
-        public Integer quantity;
-
-        @InvocableVariable(label='ID de Sesión (RoutableId)' required=false)
-        public String routableId;
+        @InvocableVariable(label='ID de Producto' required=true) public String productId;
+        @InvocableVariable(label='Cantidad' required=true) public Integer quantity;
+        @InvocableVariable(label='ID de Sesión (RoutableId)' required=false) public String routableId;
     }
 
     public class OrderOutput {
-        @InvocableVariable(label='¿Éxito?')
-        public Boolean isSuccess;
-        
-        @InvocableVariable(label='Mensaje para el Cliente')
-        public String message;
-
-        @InvocableVariable(label='Número de Orden')
-        public String orderNumber;
-
-        @InvocableVariable(label='ID de la Orden')
-        public String orderId;
+        @InvocableVariable(label='¿Éxito?') public Boolean isSuccess;
+        @InvocableVariable(label='Mensaje para el Cliente') public String message;
+        @InvocableVariable(label='Número de Orden') public String orderNumber;
+        @InvocableVariable(label='ID de la Orden') public String orderId;
     }
 }

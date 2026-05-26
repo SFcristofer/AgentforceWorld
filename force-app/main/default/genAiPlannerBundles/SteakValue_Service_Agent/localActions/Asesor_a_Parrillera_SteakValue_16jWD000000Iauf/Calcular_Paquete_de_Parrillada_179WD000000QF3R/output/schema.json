@@ -1,0 +1,46 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "recommendationText" : {
+      "title" : "Texto de Recomendación",
+      "description" : "Recomendacion",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true,
+      "copilotAction:useHydratedPrompt" : false
+    },
+    "suggestedItems" : {
+      "title" : "Lista de Productos Sugeridos",
+      "description" : "Productos recomendados",
+      "maxItems" : 2000,
+      "items" : {
+        "lightning:type" : "@apexClassType/c__SteakValueGrillCalculator$SuggestedItem"
+      },
+      "lightning:type" : "lightning__listType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true,
+      "copilotAction:useHydratedPrompt" : false
+    },
+    "totalEstimate" : {
+      "title" : "Presupuesto Estimado",
+      "description" : "Estimado total de los productos recomendados",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true,
+      "copilotAction:useHydratedPrompt" : false
+    },
+    "totalWeight" : {
+      "title" : "Peso Total Calculado",
+      "description" : "Peso total de los productos recomendados",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true,
+      "copilotAction:useHydratedPrompt" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

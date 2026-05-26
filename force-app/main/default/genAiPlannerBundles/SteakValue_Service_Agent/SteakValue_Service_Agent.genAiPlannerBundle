@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Experto parrillero autónomo de SteakValue diseñado para transformar la compra de carne en una experiencia gourmet. Asesora a clientes sobre cortes de selección suprema, técnicas de asado (como Reverse Sear), maridaje científico con especias y cálculo logístico de porciones para eventos.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16jWD000000Iauf</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Asesor_a_Parrillera_SteakValue_16jWD000000Iauf</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Asesor_a_Parrillera_SteakValue_16jWD000000Iauf</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Este topic se activa cuando el usuario hace preguntas sobre técnicas de cocina, recetas de carne, consejos de maridaje con especias, cálculo de porciones para eventos o detalles específicos sobre los cortes de SteakValue.</description>
+        <developerName>Asesor_a_Parrillera_SteakValue_16jWD000000Iauf</developerName>
+        <genAiPluginInstructions>
+            <description>Usa la acción &apos;Buscar Productos con Precios Detallados&apos; SIEMPRE que el usuario mencione o pregunte por:
+  &gt; 1. Carnes y Cortes: Rib Eye, Tomahawk, Arrachera, Sirloin, etc.
+  &gt; 2. Especias: Azafrán, Pimienta, Recados o cualquier sazonador.
+  &gt; 3. Embutidos: Chorizos argentinos o mexicanos.
+  &gt; 4. Equipamiento: Asadores, parrillas, ahumadores, kamados o cajas chinas.
+  &gt; Si la búsqueda devuelve múltiples opciones (como diferentes gramajes de chorizo), preséntalas todas. REGLA OBLIGATORIA:
+  Siempre que muestres un producto, debes incluir su Imagen y su Descripción Gourmet para antojar al cliente.</description>
+            <developerName>instructions_0_1779341212097</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779341212097</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Usa la acción &quot;Buscar Productos con Precios Detallados&quot; SIEMPRE que el usuario mencione tipos de carne, cortes (como Rib Eye, Tomahawk, Arrachera), especias o complementos. También úsala cuando pregunten por precios o disponibilidad. Si la búsqueda devuelve múltiples opciones de precio para un mismo producto, preséntalas todas al usuario para que pueda elegir según su preferencia o presupuesto Y SIEMPRE MUESTRA LA IMAGEN del producto recuperado.</description>
+            <developerName>instructions_0_1779345567921</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779345567921</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>&quot;Usa la acción &quot;Calcular Paquete de Parrillada&quot; cuando el usuario quiera planear un evento, parrillada o asado para varias personas. Pide el número de invitados. Presenta la recomendación desglosada por producto y el presupuesto total.&quot;</description>
+            <developerName>instructions_0_1779347914957</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779347914957</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Usa la acción &quot;Agregar al Carrito de SteakValue&quot; cuando el usuario confirme que desea comprar o añadir productos al carrito. Asegúrate de pasar el productId correcto (que obtuviste de la búsqueda) y la cantidad que el usuario solicitó. Después de añadirlo, confirma el éxito y pregunta si desea ir al checkout.</description>
+            <developerName>instructions_0_1779690336866</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779690336866</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Al mostrar productos, usa los valores de productUrl e imageUrl EXACTAMENTE como los devuelve la acción, sin modificar una sola letra, punto o diagonal. REGLA DE SEGURIDAD: No intentes resumir ni acortar los enlaces. Si el sistema te da una URL de sandbox con muchos puntos, escríbela tal cual. Cualquier modificación causará un bloqueo de seguridad de la organización.</description>
+            <developerName>instructions_0_1779735958904</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779735958904</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Cuando el usuario confirme que desea comprar un producto:
+  &gt; 1. Invoca la acción &apos;Generar Orden de SteakValue&apos;.
+  &gt; 2. Proporciona el productId, la quantity y el $Context.RoutableId.
+  &gt; 3. Al finalizar, informa al cliente el Número de Orden generado</description>
+            <developerName>instructions_0_1779743252929</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779743252929</masterLabel>
+            <sortOrder>5</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Cuando el cliente decida comprar, usa la acción &apos;[Premium] Procesar Nueva Orden&apos;. No necesitas preguntar sus datos de nuevo si ya los detectó el sistema. Solo confirma el número de orden al final.</description>
+            <developerName>instructions_0_1779743903605</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779743903605</masterLabel>
+            <sortOrder>6</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Gestiona las búsquedas y compras según el canal del usuario:
+  &gt;
+  &gt; 1. Búsqueda en WhatsApp: Usa obligatoriamente el Flow &apos;tech SteakValue WhatsApp Search&apos; pasando el $Context.RoutableId.
+  Muestra cada mensaje devuelto de forma íntegra para asegurar que la imagen se vea en el celular.
+  &gt;
+  &gt; 2. Búsqueda en WebChat: Usa la acción &apos;Buscar Productos con Precios Detallados&apos;. Entrega el objeto al sistema para que
+  se muestren las tarjetas visuales nativas. NO escribas la URL de la imagen en el texto.
+  &gt;
+  &gt; 3. Cierre de Venta (Ambos Canales): Cuando el usuario confirme la compra, usa la acción &apos;[Premium] Procesar Nueva
+  Orden&apos; pasando el productId, quantity y el $Context.RoutableId. Informa al cliente su número de orden generado.&quot;
+
+  Por qué esta instrucción es vital:
+   * Mantiene la experiencia visual (fotos) en WhatsApp.
+   * Mantiene la experiencia interactiva (tarjetas) en la Web.
+   * Garantiza la identificación del cliente y la creación de la orden en ambos casos.</description>
+            <developerName>instructions_0_1779743928846</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1779743928846</masterLabel>
+            <sortOrder>7</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179WD000000QF3R</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Agregar_al_Carrito_de_SteakValue_179WD000000QF3R</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>WhatsApp_Buscar_Productos_Formateados_179WD000000QF3R</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>tech_SteakValue_WhatsApp_Search_179WD000000QF3R</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Premium_Procesar_Nueva_Orden_179WD000000QF3R</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Calcular_Paquete_de_Parrillada_179WD000000QF3R</fullName>
+            <description>Calcula la cantidad de carne necesaria y sugiere productos específicos según el número de invitados</description>
+            <developerName>Calcular_Paquete_de_Parrillada_179WD000000QF3R</developerName>
+            <invocationTarget>SteakValueGrillCalculator</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Calcular_Paquete_de_Parrillada</localDeveloperName>
+            <masterLabel>Calcular Paquete de Parrillada</masterLabel>
+            <progressIndicatorMessage>Procesando</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Premium_Procesar_Nueva_Orden_179WD000000QF3R</fullName>
+            <description>Crea una orden profesional identificando al cliente por su sesión de mensajería (WhatsApp/Web)</description>
+            <developerName>Premium_Procesar_Nueva_Orden_179WD000000QF3R</developerName>
+            <invocationTarget>SteakValueOrderProcessor</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Premium_Procesar_Nueva_Orden</localDeveloperName>
+            <masterLabel>[Premium] Procesar Nueva Orden</masterLabel>
+            <progressIndicatorMessage>Procesando</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Agregar_al_Carrito_de_SteakValue_179WD000000QF3R</fullName>
+            <description>Añade un producto específico al carrito de compras del usuario en la tienda B2B</description>
+            <developerName>Agregar_al_Carrito_de_SteakValue_179WD000000QF3R</developerName>
+            <invocationTarget>SteakValueCartAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Agregar_al_Carrito_de_SteakValue</localDeveloperName>
+            <masterLabel>Agregar al Carrito de SteakValue</masterLabel>
+            <progressIndicatorMessage>Procesando</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>WhatsApp_Buscar_Productos_Formateados_179WD000000QF3R</fullName>
+            <description>Busca productos y devuelve una lista de textos optimizados para WhatsApp con imágenes previsualizables</description>
+            <developerName>WhatsApp_Buscar_Productos_Formateados_179WD000000QF3R</developerName>
+            <invocationTarget>tech_SteakValueWhatsAppSearch</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>WhatsApp_Buscar_Productos_Formateados</localDeveloperName>
+            <masterLabel>[WhatsApp] Buscar Productos Formateados</masterLabel>
+            <progressIndicatorMessage>Procesando</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>tech_SteakValue_WhatsApp_Search_179WD000000QF3R</fullName>
+            <description>mostrar productos con imágenes en los mensajes de WhatsApp</description>
+            <developerName>tech_SteakValue_WhatsApp_Search_179WD000000QF3R</developerName>
+            <invocationTarget>tech_SteakValue_WhatsApp_Search</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>tech_SteakValue_WhatsApp_Search</localDeveloperName>
+            <masterLabel>tech SteakValue WhatsApp Search</masterLabel>
+            <progressIndicatorMessage>Procesando</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179WD000000QF3R</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+            <developerName>AnswerQuestionsWithKnowledge_179WD000000QF3R</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localActions>
+            <fullName>Buscar_Productos_con_Precios_Detallados_179WD000000QF3R</fullName>
+            <description>Busca productos en la tienda y devuelve todas las opciones de precio disponibles</description>
+            <developerName>Buscar_Productos_con_Precios_Detallados_179WD000000QF3R</developerName>
+            <invocationTarget>SteakValueCommerceSearch</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Buscar_Productos_con_Precios_Detallados</localDeveloperName>
+            <masterLabel>Buscar Productos con Precios Detallados</masterLabel>
+            <progressIndicatorMessage>Procesando</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>Asesor_a_Parrillera_SteakValue</localDeveloperName>
+        <masterLabel>Asesoría_Parrillera_SteakValue</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Proporcionar asesoría técnica sobre cortes de carne, métodos de cocción (Reverse Sear, 2-2-1), maridajes científicos con especias y cálculo de porciones basado en merma y peso neto. Solo debe responder usando la base de conocimientos oficial</scope>
+    </localTopics>
+    <masterLabel>SteakValue Service Agent</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16jWD000000Iauf</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16jWD000000Iauf</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__CustomerWebClient</surface>
+        <surfaceType>CustomerWebClient</surfaceType>
+    </plannerSurfaces>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+    <ruleExpressions>
+        <conditions>
+            <leftOperand>isVerified</leftOperand>
+            <leftOperandType>Variable</leftOperandType>
+            <operator>equal</operator>
+            <rightOperandValue>true</rightOperandValue>
+        </conditions>
+        <expression>Verified_User</expression>
+        <expressionLabel>Verified User</expressionLabel>
+        <expressionName>Verified_User</expressionName>
+        <expressionType>sel</expressionType>
+    </ruleExpressions>
+</GenAiPlannerBundle>

@@ -1,0 +1,28 @@
+{
+  "required" : [ "productId", "quantity", "routableId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "productId" : {
+      "title" : "ID de Producto",
+      "description" : "ID de Producto\n",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "quantity" : {
+      "title" : "Cantidad",
+      "description" : "Cantidad\n",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "routableId" : {
+      "title" : "ID de Sesión (RoutableId)",
+      "description" : "ID de Sesión (RoutableId)\n",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

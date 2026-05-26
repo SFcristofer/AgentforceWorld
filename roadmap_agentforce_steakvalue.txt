@@ -4,57 +4,53 @@ Este roadmap detalla el plan de 5 fases para construir un agente de IA funcional
 
 ---
 
-## Fase 1: Preparación de Datos y Conocimiento (Semana 1)
+## Fase 1: Preparación de Datos y Conocimiento (Semana 1) - [COMPLETADO ✅]
 *El agente es tan inteligente como los datos a los que tiene acceso.*
 
 1. **Validación del Catálogo (B2B Commerce):**
-   - Asegurar que los 32 productos tengan precio activo en el "SteakValue Price Book".
-   - Confirmar que las imágenes principales (los 58 registros de ProductMedia) estén visibles para los usuarios invitados/compradores.
+   - Asegurar que los 32 productos tengan precio activo en el "SteakValue Price Book". [OK]
+   - Confirmar que las imágenes principales (los 58 registros de ProductMedia) estén visibles para los usuarios invitados/compradores. [OK]
 
 2. **Creación de la Base de Conocimiento (Salesforce Knowledge):**
-   - Crear artículos estructurados con: Título (Ej. "Receta Tomahawk"), Ingredientes (cruzados con las especias disponibles), y Preparación.
-   - Crear artículos de "Guía de Porciones" (Ej. "¿Cuánta carne necesito para X personas?").
+   - Crear artículos estructurados con: Título (Ej. "Receta Tomahawk"), Ingredientes (cruzados con las especias disponibles), y Preparación. [OK]
+   - Crear artículos de "Guía de Porciones" (Ej. "¿Cuánta carne necesito para X personas?"). [OK]
 
 3. **Asignación de Data Categorization:** 
-   - Etiquetar los artículos de Knowledge para que el motor de búsqueda del agente los encuentre rápidamente según la categoría de producto.
+   - Etiquetar los artículos de Knowledge para que el motor de búsqueda del agente los encuentre rápidamente según la categoría de producto. [OK]
 
 ---
 
-## Fase 2: Desarrollo de Acciones (Actions & Flows) (Semana 1-2)
+## Fase 2: Desarrollo de Acciones (Actions & Flows) (Semana 1-2) - [COMPLETADO ✅]
 *Construcción de los "músculos" del agente para que actúe sobre la plataforma.*
 
-1. **Flujo 1: `Buscar_Cortes_Y_Especias` (Autolaunched Flow)**
-   - **Objetivo:** Recibir parámetros del agente (ej. "res", "cerdo").
-   - **Acción:** Buscar en `Product2` filtrando por categoría y devolver ID, Nombre, Descripción y Precio al agente.
+1. **Acción 1: `SteakValueCommerceSearch` (Apex)**
+   - **Objetivo:** Buscar en `Product2` con soporte para múltiples precios e imágenes dinámicas del CMS. [IMPLEMENTADO ✅]
 
-2. **Flujo 2: `Calculadora_De_Porciones` (Apex o Flow)**
-   - **Objetivo:** Recibir el número de invitados y el nivel de apetito.
-   - **Acción:** Devolver la recomendación en kilos (ej. "Para 10 personas necesitas 4kg de Arrachera").
+2. **Acción 2: `SteakValueGrillCalculator` (Apex)**
+   - **Objetivo:** Calcular porciones para adultos/niños y sugerir combos de productos reales. [IMPLEMENTADO ✅]
 
-3. **Flujo 3: `Agregar_Al_Carrito` (Flow con Commerce API)**
-   - **Objetivo:** Automatizar la compra desde el chat.
-   - **Acción:** Recibir el `ProductId` y la Cantidad. Usar la API nativa de B2B Commerce para meter el producto al carrito activo del usuario y devolver un enlace de Checkout.
+3. **Acción 3: `SteakValueCartAction` (Apex con Commerce API)**
+   - **Objetivo:** Automatizar la compra añadiendo productos directamente al carrito B2B. [IMPLEMENTADO ✅]
 
 ---
 
-## Fase 3: Construcción del Agente (Agent Builder) (Semana 2)
+## Fase 3: Construcción del Agente (Agent Builder) (Semana 2) - [EN PROGRESO 🏗️]
 *Darle vida y personalidad al Maestro Parrillero en Agentforce.*
 
 1. **Definir la Identidad (System Prompt):**
-   - **Rol:** "Eres el Maestro Parrillero de SteakValue. Hablas con tono amigable, experto y apasionado por la carne y el asado."
-   - **Reglas Core:** "Nunca ofrezcas productos que no estén en el catálogo. Siempre sugiere una especia o complemento (Upselling). Si te preguntan cómo cocinar algo, busca en Knowledge."
+   - **Rol:** "Eres el Maestro Parrillero de SteakValue. Hablas con tono amigable, experto y apasionado por la carne y el asado." [CONFIGURADO 🏁]
 
 2. **Asignar Acciones al Agente:**
-   - Habilitar búsqueda de Knowledge.
-   - Vincular los 3 flujos (creados en Fase 2) como "Agent Actions".
+   - Habilitar búsqueda de Knowledge. [OK]
+   - Vincular las 3 acciones Apex (Búsqueda, Calculadora, Carrito). [OK]
 
 3. **Configurar Interfaz (UI):**
-   - Mensaje de Bienvenida proactivo: "¡Hola! Soy tu Maestro Parrillero. ¿Preparamos una carne asada para este fin de semana o buscas un corte en específico?"
-   - Habilitar Rich Cards para mostrar imágenes de productos en el chat.
+   - Mensaje de Bienvenida proactivo. [PENDIENTE]
+   - Habilitar Rich Cards para mostrar imágenes de productos en el chat. [OK - Imágenes CMS habilitadas]
 
 ---
 
-## Fase 4: Pruebas de Estrés y Ajustes (Semana 3)
+## Fase 4: Pruebas de Estrés y Ajustes (Semana 3) - [SIGUIENTE PASO 🔜]
 *Asegurar respuestas robustas ante cualquier escenario.*
 
 1. **Pruebas de Ruta Feliz (Happy Path):**
@@ -62,7 +58,7 @@ Este roadmap detalla el plan de 5 fases para construir un agente de IA funcional
 
 2. **Pruebas de Resistencia (Edge Cases):**
    - Manejo de falta de stock.
-   - Manejo de productos no vendidos (Ej. Petición de "Pollo"): Redirigir elegantemente ("Hoy no tenemos aves, pero ¿qué tal unas Baby Back Ribs de cerdo?").
+   - Manejo de productos no vendidos.
 
 ---
 
